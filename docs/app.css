@@ -1,0 +1,31 @@
+.calendar-diary-hint{font:500 .82rem/1.5 var(--sans);margin:0 0 11px;color:var(--ink)}
+.calendar-diary-hint::before{content:'';display:inline-block;width:.44rem;height:.44rem;border-radius:50%;background:#76384d;margin-inline:1px .4rem;vertical-align:.11em}
+.month .diary-day{position:relative;display:inline-grid;place-items:center;border:0;background:none;color:inherit;border-radius:3px;min-width:100%;min-height:100%;padding:0;font:inherit;line-height:1;cursor:pointer;touch-action:manipulation}
+.month .diary-day:hover{background:rgba(118,56,77,.09)}
+.month .diary-day:focus-visible,.calendar-diary-dialog :is(button,textarea):focus-visible,.calendar-install summary:focus-visible{outline:2px solid #76384d;outline-offset:-2px}
+.month .diary-day[data-written=true]::after{content:'';position:absolute;bottom:4px;left:calc(50% - 2.5px);width:5px;height:5px;border-radius:50%;background:#76384d}
+.month td.diary-cell{height:44px;padding:0}
+.month .diary-day{height:44px}
+.month .diary-day .cell-special{align-self:center}
+.calendar-diary-dialog{position:fixed;inset:0;margin:auto;width:min(468px,calc(100% - 24px));max-width:none;max-height:calc(100% - 24px);max-height:calc(100dvh - 24px);overflow:auto;padding:clamp(17px,5vw,28px);border:1px solid #d6bbc1;border-radius:13px;background:#fff8f0;color:#36252c;box-shadow:0 21px 70px #35212f47}
+.calendar-diary-dialog::backdrop{background:#301c2bb0}
+.calendar-diary-dialog .diary-heading{display:flex;gap:10px;align-items:flex-start;justify-content:space-between}
+.calendar-diary-dialog h2{font:normal clamp(1.53rem,6.3vw,2.15rem)/1.12 var(--serif);letter-spacing:-.035em;margin:0 0 8px}
+.calendar-diary-dialog .diary-kicker{color:#76384d;margin:2px 0 7px}
+.calendar-diary-dialog .diary-close{margin:-3px -4px 0 0;width:44px;flex:0 0 44px;font-size:24px;line-height:1}
+.calendar-diary-dialog label{display:block;font:700 .86rem/1.4 var(--sans);margin:14px 0 6px}
+.calendar-diary-dialog textarea{width:100%;display:block;padding:11px 12px;font:400 1rem/1.48 var(--sans);color:#36252c;border:1px solid #c8a9b4;background:#fffdf9;border-radius:7px;resize:vertical;min-height:116px;max-height:35vh}
+.calendar-diary-dialog .diary-privacy,.calendar-diary-dialog .diary-event{color:#634b53;font:400 .79rem/1.45 var(--sans);margin:7px 0 0}
+.calendar-diary-dialog .diary-event{color:#76384d;font-weight:600}
+.calendar-diary-dialog .diary-error{margin:8px 0 0;color:#8d233d;font:650 .84rem/1.5 var(--sans)}
+.calendar-diary-dialog .diary-actions{display:flex;justify-content:space-between;align-items:center;margin-top:15px;gap:8px}
+.calendar-diary-dialog button{min-height:44px;color:#6b3347;background:transparent;border:0;border-radius:6px;font:650 .85rem/1.15 var(--sans);cursor:pointer;padding:0 10px}
+.calendar-diary-dialog .diary-close{font-size:24px}
+.calendar-diary-dialog .diary-save{color:#fff7ee;background:#76384d;padding:0 16px;margin-left:auto}
+.calendar-diary-dialog .diary-delete:hover,.calendar-diary-dialog .diary-close:hover{background:#f1e2de}
+.calendar-diary-dialog .diary-save:hover{background:#5d293c}
+.calendar-install{margin:0 0 14px;font:500 .82rem/1.5 var(--sans);color:var(--ink)}
+.calendar-install summary{cursor:pointer;min-height:44px;padding:11px 2px 8px;color:var(--rose);font-weight:650}
+.calendar-install p{margin:0 0 6px}
+@media(max-width:650px){.calendar-diary-dialog{border-radius:11px}.calendar-diary-dialog textarea{min-height:105px}}
+@media print{.calendar-install,.calendar-diary-hint,.calendar-diary-dialog{display:none}}
