@@ -1,0 +1,19 @@
+name: unzip
+on: workflow_dispatch
+permissions:
+  contents: write
+jobs:
+  unzip:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          mkdir -p docs
+          unzip -o "Todos los dias tu - PWA.zip" -d docs
+          touch docs/.nojekyll
+          ls -la docs
+          git config user.name "github-actions"
+          git config user.email "actions@users.noreply.github.com"
+          git add docs
+          git commit -m "Extract app to docs"
+          git push
